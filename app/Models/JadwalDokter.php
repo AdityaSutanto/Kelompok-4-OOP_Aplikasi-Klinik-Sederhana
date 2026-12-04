@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -19,6 +21,17 @@ class JadwalDokter extends BaseKlinikModel
         'Minggu',
     ];
 
+    /** @var array<int, string> */
+    private const HARI_INDONESIA_MAP = [
+        1 => 'Senin',
+        2 => 'Selasa',
+        3 => 'Rabu',
+        4 => 'Kamis',
+        5 => 'Jumat',
+        6 => 'Sabtu',
+        7 => 'Minggu',
+    ];
+
     protected $table = 'jadwal_dokter';
 
     /**
@@ -30,11 +43,69 @@ class JadwalDokter extends BaseKlinikModel
     }
 
     /**
-     * Mengecek apakah jam berada dalam rentang jadwal praktik dokter.
+     * Mengonversi tanggal ke nama hari bahasa Indonesia (Senin-Minggu).
      */
-    public function cekKetersediaan(string $jam): bool
+    public static function hariDariTanggal(CarbonInterface|string $tanggal): string
     {
-        return $jam >= $this->jam_mulai && $jam <= $this->jam_selesai;
+        $carbon = $tanggal instanceof CarbonInterface
+            ? $tanggal
+            : Carbon::parse($tanggal);
+
+        return self::HARI_INDONESIA_MAP[$carbon->dayOfWeekIso];
+    }
+
+    /**
+     * Menormalisasi format waktu menjadi H:i:s menggunakan Carbon.
+     */
+    public static function normalisasiJam(string $jam): string
+    {
+        $trimmed = trim($jam);
+
+        if (preg_match('/^\d{2}:\d{2}$/', $trimmed) === 1) {
+            return Carbon::createFromFormat('H:i', $trimmed)->format('H:i:s');
+        }
+
+        if (preg_match('/^\d{2}:\d{2}:\d{2}$/', $trimmed) === 1) {
+            return Carbon::createFromFormat('H:i:s', $trimmed)->format('H:i:s');
+        }
+
+        return Carbon::parse($trimmed)->format('H:i:s');
+    }
+
+    /**
+     * Mengecek ketersediaan jadwal berdasarkan rentang jam, dan (opsional) kesesuaian hari serta bentrok slot janji temu pada tanggal tertentu.
+     */
+    public function cekKetersediaan(string $jam, ?string $tanggal = null): bool
+    {
+        $jamTarget = Carbon::createFromFormat('H:i:s', self::normalisasiJam($jam));
+        $jamMulai = Carbon::createFromFormat('H:i:s', self::normalisasiJam($this->jam_mulai));
+        $jamSelesai = Carbon::createFromFormat('H:i:s', self::normalisasiJam($this->jam_selesai));
+
+        if (! $jamTarget->betweenIncluded($jamMulai, $jamSelesai)) {
+            return false;
+        }
+
+        if ($tanggal === null) {
+            return true;
+        }
+
+        $tanggalCarbon = Carbon::parse($tanggal)->startOfDay();
+
+        if (self::hariDariTanggal($tanggalCarbon) !== $this->hari) {
+            return false;
+        }
+
+        $sudahTerisi = JanjiTemu::query()
+            ->where('dokter_id', $this->dokter_id)
+            ->whereDate('tanggal', $tanggalCarbon->toDateString())
+            ->where('jam', $jamTarget->format('H:i:s'))
+            ->whereIn('status', [
+                JanjiTemu::STATUS_MENUNGGU,
+                JanjiTemu::STATUS_DIKONFIRMASI,
+            ])
+            ->exists();
+
+        return ! $sudahTerisi;
     }
 
     public function ringkasanLabel(): string

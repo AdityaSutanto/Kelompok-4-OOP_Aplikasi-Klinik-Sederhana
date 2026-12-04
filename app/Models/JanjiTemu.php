@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use DomainException;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -63,11 +64,23 @@ class JanjiTemu extends BaseKlinikModel
 
     public function konfirmasi(): bool
     {
+        if ($this->status !== self::STATUS_MENUNGGU) {
+            throw new DomainException('Hanya janji temu berstatus menunggu yang dapat dikonfirmasi.');
+        }
+
         return $this->update(['status' => self::STATUS_DIKONFIRMASI]);
     }
 
     public function batalkan(): bool
     {
+        if ($this->status === self::STATUS_BATAL) {
+            throw new DomainException('Janji temu ini sudah dibatalkan sebelumnya.');
+        }
+
+        if ($this->status === self::STATUS_SELESAI) {
+            throw new DomainException('Janji temu yang sudah selesai tidak dapat dibatalkan.');
+        }
+
         return $this->update(['status' => self::STATUS_BATAL]);
     }
 
