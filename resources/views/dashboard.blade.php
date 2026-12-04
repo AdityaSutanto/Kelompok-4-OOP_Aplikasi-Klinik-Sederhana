@@ -115,7 +115,7 @@
                     <p class="text-xs text-slate-500 mt-0.5">Struktur modul berdasarkan Use Case Diagram untuk role Anda</p>
                 </div>
                 <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70">
-                    {{ $user->isAdmin() ? 'Phase 2 Aktif' : 'Phase 1 Aktif' }}
+                    {{ $user->isDokter() ? 'Phase 1 Aktif' : 'Aktif' }}
                 </span>
             </div>
 
@@ -162,31 +162,54 @@
                         </div>
                     @endforeach
                 @elseif ($user->isResepsionis())
-                    @foreach ([
-                        ['title' => 'Kelola Janji Temu', 'desc' => 'Konfirmasi atau batalkan antrean janji temu pasien', 'phase' => 'Phase 3'],
-                        ['title' => 'Input Pembayaran', 'desc' => 'Hitung total biaya konsultasi + obat dan tandai lunas', 'phase' => 'Phase 5'],
-                    ] as $modul)
-                        <div class="py-3.5 flex items-center justify-between gap-4">
-                            <div>
-                                <p class="font-medium text-slate-900">{{ $modul['title'] }}</p>
-                                <p class="text-xs text-slate-500 mt-0.5">{{ $modul['desc'] }}</p>
-                            </div>
-                            <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">{{ $modul['phase'] }}</span>
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <div>
+                            <a href="{{ route('resepsionis.janji-temu.index') }}" class="font-medium text-slate-900 hover:text-emerald-800 transition">
+                                Kelola Janji Temu &rarr;
+                            </a>
+                            <p class="text-xs text-slate-500 mt-0.5">Konfirmasi atau batalkan antrean janji temu pasien</p>
                         </div>
-                    @endforeach
+                        <a href="{{ route('resepsionis.janji-temu.index') }}" class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100 transition">
+                            Aktif
+                        </a>
+                    </div>
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-medium text-slate-900">Input Pembayaran</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Hitung total biaya konsultasi + obat dan tandai lunas</p>
+                        </div>
+                        <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Phase 5</span>
+                    </div>
                 @else
-                    @foreach ([
-                        ['title' => 'Lihat Jadwal Dokter & Daftar Janji Temu', 'desc' => 'Pilih dokter, tanggal, dan jam praktik yang tersedia', 'phase' => 'Phase 3'],
-                        ['title' => 'Riwayat Berobat, Resep & Tagihan', 'desc' => 'Pantau hasil pemeriksaan, cetak resep PDF, dan cek tagihan', 'phase' => 'Phase 5'],
-                    ] as $modul)
-                        <div class="py-3.5 flex items-center justify-between gap-4">
-                            <div>
-                                <p class="font-medium text-slate-900">{{ $modul['title'] }}</p>
-                                <p class="text-xs text-slate-500 mt-0.5">{{ $modul['desc'] }}</p>
-                            </div>
-                            <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">{{ $modul['phase'] }}</span>
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <div>
+                            <a href="{{ route('pasien.jadwal') }}" class="font-medium text-slate-900 hover:text-emerald-800 transition">
+                                Lihat Jadwal Dokter &rarr;
+                            </a>
+                            <p class="text-xs text-slate-500 mt-0.5">Cek hari dan jam praktik dokter yang tersedia</p>
                         </div>
-                    @endforeach
+                        <a href="{{ route('pasien.jadwal') }}" class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100 transition">
+                            Aktif
+                        </a>
+                    </div>
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <div>
+                            <a href="{{ route('pasien.janji-temu.index') }}" class="font-medium text-slate-900 hover:text-emerald-800 transition">
+                                Janji Temu Saya &rarr;
+                            </a>
+                            <p class="text-xs text-slate-500 mt-0.5">Daftarkan janji temu baru dan pantau status konfirmasi</p>
+                        </div>
+                        <a href="{{ route('pasien.janji-temu.index') }}" class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100 transition">
+                            Aktif
+                        </a>
+                    </div>
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-medium text-slate-900">Riwayat Berobat, Resep &amp; Tagihan</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Pantau hasil pemeriksaan, cetak resep PDF, dan cek tagihan</p>
+                        </div>
+                        <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Phase 5</span>
+                    </div>
                 @endif
             </div>
         </div>

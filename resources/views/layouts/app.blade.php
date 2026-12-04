@@ -95,28 +95,44 @@
                         <div class="pt-5 pb-1.5 px-3.5">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/55">Operasional Front Office</p>
                         </div>
-                        @foreach ([
-                            ['label' => 'Kelola Janji Temu', 'phase' => 'Phase 3'],
-                            ['label' => 'Input Pembayaran', 'phase' => 'Phase 5'],
-                        ] as $item)
-                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
-                                <span class="truncate">{{ $item['label'] }}</span>
-                                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">{{ $item['phase'] }}</span>
-                            </div>
-                        @endforeach
+
+                        <a href="{{ route('resepsionis.janji-temu.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('resepsionis.janji-temu.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('resepsionis.janji-temu.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <span class="truncate">Kelola Janji Temu</span>
+                        </a>
+
+                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
+                            <span class="truncate">Input Pembayaran</span>
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">Phase 5</span>
+                        </div>
                     @elseif (auth()->user()->isPasien())
                         <div class="pt-5 pb-1.5 px-3.5">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/55">Layanan Pasien</p>
                         </div>
-                        @foreach ([
-                            ['label' => 'Daftar Janji Temu', 'phase' => 'Phase 3'],
-                            ['label' => 'Riwayat & Tagihan', 'phase' => 'Phase 5'],
-                        ] as $item)
-                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
-                                <span class="truncate">{{ $item['label'] }}</span>
-                                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">{{ $item['phase'] }}</span>
-                            </div>
-                        @endforeach
+
+                        <a href="{{ route('pasien.jadwal') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('pasien.jadwal') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('pasien.jadwal') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <span class="truncate">Jadwal Dokter</span>
+                        </a>
+
+                        <a href="{{ route('pasien.janji-temu.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('pasien.janji-temu.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('pasien.janji-temu.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                            <span class="truncate">Janji Temu Saya</span>
+                        </a>
+
+                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
+                            <span class="truncate">Riwayat &amp; Tagihan</span>
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">Phase 5</span>
+                        </div>
                     @endif
                 </nav>
 

@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\ObatController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Pasien\JanjiTemuController as PasienJanjiTemuController;
+use App\Http\Controllers\Resepsionis\JanjiTemuController as ResepsionisJanjiTemuController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,5 +34,25 @@ Route::middleware('auth')->group(function (): void {
             Route::resource('dokter', DokterController::class)->except(['show']);
             Route::resource('jadwal-dokter', JadwalDokterController::class)->except(['show']);
             Route::resource('obat', ObatController::class)->except(['show']);
+        });
+
+    Route::middleware('role:pasien')
+        ->prefix('pasien')
+        ->name('pasien.')
+        ->group(function (): void {
+            Route::get('/jadwal', [PasienJanjiTemuController::class, 'jadwal'])->name('jadwal');
+            Route::get('/janji-temu', [PasienJanjiTemuController::class, 'index'])->name('janji-temu.index');
+            Route::get('/janji-temu/create', [PasienJanjiTemuController::class, 'create'])->name('janji-temu.create');
+            Route::post('/janji-temu', [PasienJanjiTemuController::class, 'store'])->name('janji-temu.store');
+            Route::patch('/janji-temu/{janjiTemu}/batal', [PasienJanjiTemuController::class, 'batal'])->name('janji-temu.batal');
+        });
+
+    Route::middleware('role:resepsionis')
+        ->prefix('resepsionis')
+        ->name('resepsionis.')
+        ->group(function (): void {
+            Route::get('/janji-temu', [ResepsionisJanjiTemuController::class, 'index'])->name('janji-temu.index');
+            Route::patch('/janji-temu/{janjiTemu}/konfirmasi', [ResepsionisJanjiTemuController::class, 'konfirmasi'])->name('janji-temu.konfirmasi');
+            Route::patch('/janji-temu/{janjiTemu}/batal', [ResepsionisJanjiTemuController::class, 'batal'])->name('janji-temu.batal');
         });
 });
