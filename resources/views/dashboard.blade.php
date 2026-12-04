@@ -115,24 +115,37 @@
                     <p class="text-xs text-slate-500 mt-0.5">Struktur modul berdasarkan Use Case Diagram untuk role Anda</p>
                 </div>
                 <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70">
-                    Phase 1 Aktif
+                    {{ $user->isAdmin() ? 'Phase 2 Aktif' : 'Phase 1 Aktif' }}
                 </span>
             </div>
 
             <div class="mt-4 divide-y divide-slate-100 text-sm">
                 @if ($user->isAdmin())
                     @foreach ([
-                        ['title' => 'Kelola Data Obat', 'desc' => 'CRUD katalog obat, satuan, stok, dan harga', 'phase' => 'Phase 2'],
-                        ['title' => 'Kelola Data Dokter & Jadwal', 'desc' => 'Manajemen profil dokter spesialis, SIP, dan jam praktik', 'phase' => 'Phase 2'],
-                        ['title' => 'Kelola Akun Pengguna', 'desc' => 'Pengelolaan akun admin, dokter, resepsionis, dan pasien', 'phase' => 'Phase 2'],
-                        ['title' => 'Laporan Klinik & Export PDF', 'desc' => 'Rekap kunjungan, pendapatan, dan stok farmasi', 'phase' => 'Phase 5'],
+                        ['title' => 'Kelola Data Obat', 'desc' => 'CRUD katalog obat, satuan, stok, dan harga', 'route' => route('admin.obat.index'), 'active' => true, 'badge' => 'Aktif'],
+                        ['title' => 'Kelola Data Dokter', 'desc' => 'Manajemen profil dokter spesialis dan nomor SIP', 'route' => route('admin.dokter.index'), 'active' => true, 'badge' => 'Aktif'],
+                        ['title' => 'Jadwal Praktik Dokter', 'desc' => 'Atur hari, jam mulai, dan jam selesai praktik dokter', 'route' => route('admin.jadwal-dokter.index'), 'active' => true, 'badge' => 'Aktif'],
+                        ['title' => 'Kelola Akun Pengguna', 'desc' => 'Pengelolaan akun admin, dokter, resepsionis, dan pasien', 'route' => route('admin.users.index'), 'active' => true, 'badge' => 'Aktif'],
+                        ['title' => 'Laporan Klinik & Export PDF', 'desc' => 'Rekap kunjungan, pendapatan, dan stok farmasi', 'route' => null, 'active' => false, 'badge' => 'Phase 5'],
                     ] as $modul)
                         <div class="py-3.5 flex items-center justify-between gap-4">
                             <div>
-                                <p class="font-medium text-slate-900">{{ $modul['title'] }}</p>
+                                @if ($modul['active'])
+                                    <a href="{{ $modul['route'] }}" class="font-medium text-slate-900 hover:text-emerald-800 transition">
+                                        {{ $modul['title'] }} &rarr;
+                                    </a>
+                                @else
+                                    <p class="font-medium text-slate-900">{{ $modul['title'] }}</p>
+                                @endif
                                 <p class="text-xs text-slate-500 mt-0.5">{{ $modul['desc'] }}</p>
                             </div>
-                            <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">{{ $modul['phase'] }}</span>
+                            @if ($modul['active'])
+                                <a href="{{ $modul['route'] }}" class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100 transition">
+                                    {{ $modul['badge'] }}
+                                </a>
+                            @else
+                                <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">{{ $modul['badge'] }}</span>
+                            @endif
                         </div>
                     @endforeach
                 @elseif ($user->isDokter())

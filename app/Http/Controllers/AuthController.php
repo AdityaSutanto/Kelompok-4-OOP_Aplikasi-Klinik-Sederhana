@@ -61,7 +61,7 @@ class AuthController extends Controller
 
             Pasien::create([
                 'user_id' => $user->id,
-                'no_rekam_medis' => 'RM-'.str_pad((string) $user->id, 4, '0', STR_PAD_LEFT),
+                'no_rekam_medis' => Pasien::generateNoRekamMedis($user->id),
                 'alamat' => $validated['alamat'],
                 'no_hp' => $validated['no_hp'],
                 'tgl_lahir' => $validated['tgl_lahir'],

@@ -26,6 +26,14 @@ class User extends Authenticatable
 
     public const ROLE_RESEPSIONIS = 'resepsionis';
 
+    /** @var list<string> */
+    public const ROLES = [
+        self::ROLE_ADMIN,
+        self::ROLE_DOKTER,
+        self::ROLE_RESEPSIONIS,
+        self::ROLE_PASIEN,
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
