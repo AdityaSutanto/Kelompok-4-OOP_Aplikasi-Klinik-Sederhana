@@ -8,6 +8,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['dokter_id', 'hari', 'jam_mulai', 'jam_selesai'])]
 class JadwalDokter extends BaseKlinikModel
 {
+    /** @var list<string> */
+    public const HARI_LIST = [
+        'Senin',
+        'Selasa',
+        'Rabu',
+        'Kamis',
+        'Jumat',
+        'Sabtu',
+        'Minggu',
+    ];
+
     protected $table = 'jadwal_dokter';
 
     /**

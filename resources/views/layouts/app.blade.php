@@ -41,18 +41,43 @@
                         <div class="pt-5 pb-1.5 px-3.5">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/55">Manajemen Data Master</p>
                         </div>
-                        @foreach ([
-                            ['label' => 'Kelola Pengguna', 'phase' => 'Phase 2'],
-                            ['label' => 'Kelola Dokter', 'phase' => 'Phase 2'],
-                            ['label' => 'Jadwal Dokter', 'phase' => 'Phase 2'],
-                            ['label' => 'Data Obat', 'phase' => 'Phase 2'],
-                            ['label' => 'Laporan Klinik', 'phase' => 'Phase 5'],
-                        ] as $item)
-                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
-                                <span class="truncate">{{ $item['label'] }}</span>
-                                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">{{ $item['phase'] }}</span>
-                            </div>
-                        @endforeach
+
+                        <a href="{{ route('admin.users.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.users.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.users.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span class="truncate">Kelola Pengguna</span>
+                        </a>
+
+                        <a href="{{ route('admin.dokter.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.dokter.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.dokter.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span class="truncate">Kelola Dokter</span>
+                        </a>
+
+                        <a href="{{ route('admin.jadwal-dokter.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.jadwal-dokter.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.jadwal-dokter.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <span class="truncate">Jadwal Dokter</span>
+                        </a>
+
+                        <a href="{{ route('admin.obat.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.obat.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.obat.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                            <span class="truncate">Data Obat</span>
+                        </a>
+
+                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
+                            <span class="truncate">Laporan Klinik</span>
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">Phase 5</span>
+                        </div>
                     @elseif (auth()->user()->isDokter())
                         <div class="pt-5 pb-1.5 px-3.5">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/55">Layanan Medis</p>
@@ -140,6 +165,15 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <span>{{ session('status') }}</span>
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="mb-6 flex items-center gap-3 rounded-xl bg-rose-50 border border-rose-200/90 px-4 py-3.5 text-sm text-rose-900 shadow-xs">
+                            <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>{{ session('error') }}</span>
                         </div>
                     @endif
 

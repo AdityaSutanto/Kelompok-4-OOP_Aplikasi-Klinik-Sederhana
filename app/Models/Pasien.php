@@ -66,6 +66,11 @@ class Pasien extends BaseKlinikModel
             ->get();
     }
 
+    public static function generateNoRekamMedis(int $userId): string
+    {
+        return 'RM-'.str_pad((string) $userId, 4, '0', STR_PAD_LEFT);
+    }
+
     public function ringkasanLabel(): string
     {
         $nama = $this->user?->nama ?? 'Pasien';
