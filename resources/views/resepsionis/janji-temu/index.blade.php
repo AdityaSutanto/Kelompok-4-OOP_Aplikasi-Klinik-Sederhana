@@ -108,8 +108,13 @@
                                     @endif
 
                                     @if (in_array($item->status, [\App\Models\JanjiTemu::STATUS_MENUNGGU, \App\Models\JanjiTemu::STATUS_DIKONFIRMASI], true))
-                                        <form method="POST" action="{{ route('resepsionis.janji-temu.batal', $item) }}"
-                                              onsubmit="return confirm('Batalkan janji temu milik {{ $item->pasien?->user?->nama ?? 'pasien' }}?');">
+                                        <form method="POST"
+                                              action="{{ route('resepsionis.janji-temu.batal', $item) }}"
+                                              data-cancel-appointment
+                                              data-pasien="{{ $item->pasien?->user?->nama ?? '-' }}"
+                                              data-dokter="{{ $item->dokter?->user?->nama ?? '-' }}{{ $item->dokter?->spesialis ? ' (' . $item->dokter->spesialis . ')' : '' }}"
+                                              data-tanggal="{{ $item->tanggal?->format('d/m/Y') ?? '-' }}"
+                                              data-jam="{{ substr((string) $item->jam, 0, 5) }} WIB">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit"
@@ -143,4 +148,6 @@
         @endif
     </div>
 </div>
+
+@include('partials.cancel-appointment-modal')
 @endsection

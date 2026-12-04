@@ -77,8 +77,12 @@
                             </td>
                             <td class="px-6 py-4 text-right whitespace-nowrap">
                                 @if ($bisaDibatalkan)
-                                    <form method="POST" action="{{ route('pasien.janji-temu.batal', $item) }}"
-                                          onsubmit="return confirm('Batalkan janji temu pada tanggal {{ $item->tanggal?->format('d/m/Y') }} jam {{ substr((string) $item->jam, 0, 5) }}?');">
+                                    <form method="POST"
+                                          action="{{ route('pasien.janji-temu.batal', $item) }}"
+                                          data-cancel-appointment
+                                          data-dokter="{{ $item->dokter?->user?->nama ?? '-' }}{{ $item->dokter?->spesialis ? ' (' . $item->dokter->spesialis . ')' : '' }}"
+                                          data-tanggal="{{ $item->tanggal?->format('d/m/Y') ?? '-' }}"
+                                          data-jam="{{ substr((string) $item->jam, 0, 5) }} WIB">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit"
@@ -109,4 +113,6 @@
         @endif
     </div>
 </div>
+
+@include('partials.cancel-appointment-modal')
 @endsection
