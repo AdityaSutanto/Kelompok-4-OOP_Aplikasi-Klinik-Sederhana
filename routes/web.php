@@ -2,13 +2,16 @@
 
 use App\Http\Controllers\Admin\DokterController;
 use App\Http\Controllers\Admin\JadwalDokterController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\ObatController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Dokter\PemeriksaanController as DokterPemeriksaanController;
 use App\Http\Controllers\Pasien\JanjiTemuController as PasienJanjiTemuController;
+use App\Http\Controllers\Pasien\RiwayatController as PasienRiwayatController;
 use App\Http\Controllers\Resepsionis\JanjiTemuController as ResepsionisJanjiTemuController;
+use App\Http\Controllers\Resepsionis\PembayaranController as ResepsionisPembayaranController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -35,6 +38,8 @@ Route::middleware('auth')->group(function (): void {
             Route::resource('dokter', DokterController::class)->except(['show']);
             Route::resource('jadwal-dokter', JadwalDokterController::class)->except(['show']);
             Route::resource('obat', ObatController::class)->except(['show']);
+            Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+            Route::get('/laporan/pdf', [LaporanController::class, 'cetakPdf'])->name('laporan.pdf');
         });
 
     Route::middleware('role:pasien')
@@ -46,6 +51,9 @@ Route::middleware('auth')->group(function (): void {
             Route::get('/janji-temu/create', [PasienJanjiTemuController::class, 'create'])->name('janji-temu.create');
             Route::post('/janji-temu', [PasienJanjiTemuController::class, 'store'])->name('janji-temu.store');
             Route::patch('/janji-temu/{janjiTemu}/batal', [PasienJanjiTemuController::class, 'batal'])->name('janji-temu.batal');
+            Route::get('/riwayat', [PasienRiwayatController::class, 'index'])->name('riwayat.index');
+            Route::get('/riwayat/{janjiTemu}', [PasienRiwayatController::class, 'show'])->name('riwayat.show');
+            Route::get('/riwayat/{janjiTemu}/resep-pdf', [PasienRiwayatController::class, 'cetakResep'])->name('riwayat.resep-pdf');
         });
 
     Route::middleware('role:dokter')
@@ -66,5 +74,9 @@ Route::middleware('auth')->group(function (): void {
             Route::get('/janji-temu', [ResepsionisJanjiTemuController::class, 'index'])->name('janji-temu.index');
             Route::patch('/janji-temu/{janjiTemu}/konfirmasi', [ResepsionisJanjiTemuController::class, 'konfirmasi'])->name('janji-temu.konfirmasi');
             Route::patch('/janji-temu/{janjiTemu}/batal', [ResepsionisJanjiTemuController::class, 'batal'])->name('janji-temu.batal');
+            Route::get('/pembayaran', [ResepsionisPembayaranController::class, 'index'])->name('pembayaran.index');
+            Route::get('/pembayaran/create', [ResepsionisPembayaranController::class, 'create'])->name('pembayaran.create');
+            Route::post('/pembayaran', [ResepsionisPembayaranController::class, 'store'])->name('pembayaran.store');
+            Route::patch('/pembayaran/{pembayaran}/bayar', [ResepsionisPembayaranController::class, 'bayar'])->name('pembayaran.bayar');
         });
 });

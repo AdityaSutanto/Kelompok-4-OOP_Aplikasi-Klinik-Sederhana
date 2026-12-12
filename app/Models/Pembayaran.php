@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use DomainException;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -11,6 +12,14 @@ class Pembayaran extends BaseKlinikModel
     public const STATUS_BELUM_BAYAR = 'belum_bayar';
 
     public const STATUS_LUNAS = 'lunas';
+
+    /** @var list<string> */
+    public const METODE_LIST = [
+        'Tunai',
+        'QRIS',
+        'Transfer Bank',
+        'Debit',
+    ];
 
     protected $table = 'pembayaran';
 
@@ -34,9 +43,9 @@ class Pembayaran extends BaseKlinikModel
     }
 
     /**
-     * Menghitung total biaya obat pada resep terkait ditambah biaya jasa konsultasi.
+     * Menghitung subtotal biaya seluruh obat pada resep terkait.
      */
-    public function hitungTotal(float $biayaKonsultasi = 0.0): float
+    public function hitungBiayaObat(): float
     {
         $biayaObat = 0.0;
         $detailResep = $this->janjiTemu?->rekamMedis?->resep?->detailResep ?? collect();
@@ -45,7 +54,15 @@ class Pembayaran extends BaseKlinikModel
             $biayaObat += $item->subtotal();
         }
 
-        return $biayaKonsultasi + $biayaObat;
+        return $biayaObat;
+    }
+
+    /**
+     * Menghitung total biaya obat pada resep terkait ditambah biaya jasa konsultasi.
+     */
+    public function hitungTotal(float $biayaKonsultasi = 0.0): float
+    {
+        return $biayaKonsultasi + $this->hitungBiayaObat();
     }
 
     /**
@@ -53,6 +70,10 @@ class Pembayaran extends BaseKlinikModel
      */
     public function bayar(string $metode, ?string $tanggalBayar = null): bool
     {
+        if ($this->status === self::STATUS_LUNAS) {
+            throw new DomainException('Tagihan pembayaran ini sudah lunas.');
+        }
+
         return $this->update([
             'metode' => $metode,
             'status' => self::STATUS_LUNAS,

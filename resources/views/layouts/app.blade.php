@@ -74,10 +74,13 @@
                             <span class="truncate">Data Obat</span>
                         </a>
 
-                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
+                        <a href="{{ route('admin.laporan.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.laporan.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.laporan.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
                             <span class="truncate">Laporan Klinik</span>
-                            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">Phase 5</span>
-                        </div>
+                        </a>
                     @elseif (auth()->user()->isDokter())
                         <div class="pt-5 pb-1.5 px-3.5">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/55">Layanan Medis</p>
@@ -103,10 +106,13 @@
                             <span class="truncate">Kelola Janji Temu</span>
                         </a>
 
-                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
+                        <a href="{{ route('resepsionis.pembayaran.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('resepsionis.pembayaran.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('resepsionis.pembayaran.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+                            </svg>
                             <span class="truncate">Input Pembayaran</span>
-                            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">Phase 5</span>
-                        </div>
+                        </a>
                     @elseif (auth()->user()->isPasien())
                         <div class="pt-5 pb-1.5 px-3.5">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/55">Layanan Pasien</p>
@@ -128,10 +134,13 @@
                             <span class="truncate">Janji Temu Saya</span>
                         </a>
 
-                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
+                        <a href="{{ route('pasien.riwayat.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('pasien.riwayat.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('pasien.riwayat.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
                             <span class="truncate">Riwayat &amp; Tagihan</span>
-                            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">Phase 5</span>
-                        </div>
+                        </a>
                     @endif
                 </nav>
 
