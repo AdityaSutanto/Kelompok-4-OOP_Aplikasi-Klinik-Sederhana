@@ -126,7 +126,7 @@
                         ['title' => 'Kelola Data Dokter', 'desc' => 'Manajemen profil dokter spesialis dan nomor SIP', 'route' => route('admin.dokter.index'), 'active' => true, 'badge' => 'Aktif'],
                         ['title' => 'Jadwal Praktik Dokter', 'desc' => 'Atur hari, jam mulai, dan jam selesai praktik dokter', 'route' => route('admin.jadwal-dokter.index'), 'active' => true, 'badge' => 'Aktif'],
                         ['title' => 'Kelola Akun Pengguna', 'desc' => 'Pengelolaan akun admin, dokter, resepsionis, dan pasien', 'route' => route('admin.users.index'), 'active' => true, 'badge' => 'Aktif'],
-                        ['title' => 'Laporan Klinik & Export PDF', 'desc' => 'Rekap kunjungan, pendapatan, dan stok farmasi', 'route' => null, 'active' => false, 'badge' => 'Phase 5'],
+                        ['title' => 'Laporan Klinik & Export PDF', 'desc' => 'Rekap kunjungan, pendapatan, dan stok farmasi', 'route' => route('admin.laporan.index'), 'active' => true, 'badge' => 'Aktif'],
                     ] as $modul)
                         <div class="py-3.5 flex items-center justify-between gap-4">
                             <div>
@@ -179,10 +179,14 @@
                     </div>
                     <div class="py-3.5 flex items-center justify-between gap-4">
                         <div>
-                            <p class="font-medium text-slate-900">Input Pembayaran</p>
+                            <a href="{{ route('resepsionis.pembayaran.index') }}" class="font-medium text-slate-900 hover:text-emerald-800 transition">
+                                Input Pembayaran &rarr;
+                            </a>
                             <p class="text-xs text-slate-500 mt-0.5">Hitung total biaya konsultasi + obat dan tandai lunas</p>
                         </div>
-                        <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Phase 5</span>
+                        <a href="{{ route('resepsionis.pembayaran.index') }}" class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100 transition">
+                            Aktif
+                        </a>
                     </div>
                 @else
                     <div class="py-3.5 flex items-center justify-between gap-4">
@@ -209,10 +213,14 @@
                     </div>
                     <div class="py-3.5 flex items-center justify-between gap-4">
                         <div>
-                            <p class="font-medium text-slate-900">Riwayat Berobat, Resep &amp; Tagihan</p>
+                            <a href="{{ route('pasien.riwayat.index') }}" class="font-medium text-slate-900 hover:text-emerald-800 transition">
+                                Riwayat Berobat, Resep &amp; Tagihan &rarr;
+                            </a>
                             <p class="text-xs text-slate-500 mt-0.5">Pantau hasil pemeriksaan, cetak resep PDF, dan cek tagihan</p>
                         </div>
-                        <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Phase 5</span>
+                        <a href="{{ route('pasien.riwayat.index') }}" class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100 transition">
+                            Aktif
+                        </a>
                     </div>
                 @endif
             </div>
