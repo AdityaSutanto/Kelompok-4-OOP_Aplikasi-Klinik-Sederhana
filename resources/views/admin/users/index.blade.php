@@ -102,12 +102,20 @@
                                         Edit
                                     </a>
                                     @if ($item->id !== auth()->id())
-                                        <form method="POST" action="{{ route('admin.users.destroy', $item) }}"
-                                              onsubmit="return confirm('Hapus akun pengguna {{ $item->nama }}?');">
+                                        <form method="POST"
+                                              action="{{ route('admin.users.destroy', $item) }}"
+                                              data-confirm-title="Apakah Anda yakin ingin menghapus pengguna ini?"
+                                              data-confirm="Akun pengguna {{ $item->nama }} akan dihapus. Tindakan ini tidak dapat dibatalkan."
+                                              data-confirm-button="Ya, Hapus"
+                                              data-confirm-details="{{ json_encode([
+                                                  ['label' => 'Nama', 'value' => $item->nama],
+                                                  ['label' => 'Email', 'value' => $item->email],
+                                                  ['label' => 'Role', 'value' => ucfirst($item->role)],
+                                              ]) }}">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
-                                                    class="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 text-xs font-medium text-rose-700 transition cursor-pointer">
+                                                    class="confirm-trigger-btn rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 hover:-translate-y-0.5 hover:shadow-sm hover:shadow-rose-500/15 active:translate-y-0 active:scale-95 px-3 py-1.5 text-xs font-medium text-rose-700 transition-all duration-150 cursor-pointer">
                                                 Hapus
                                             </button>
                                         </form>

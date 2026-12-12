@@ -79,14 +79,16 @@
                                 @if ($bisaDibatalkan)
                                     <form method="POST"
                                           action="{{ route('pasien.janji-temu.batal', $item) }}"
-                                          data-cancel-appointment
-                                          data-dokter="{{ $item->dokter?->user?->nama ?? '-' }}{{ $item->dokter?->spesialis ? ' (' . $item->dokter->spesialis . ')' : '' }}"
-                                          data-tanggal="{{ $item->tanggal?->format('d/m/Y') ?? '-' }}"
-                                          data-jam="{{ substr((string) $item->jam, 0, 5) }} WIB">
+                                          data-confirm-title="Konfirmasi Pembatalan Janji Temu"
+                                          data-confirm="Apakah Anda yakin ingin membatalkan janji temu ini? Slot yang dibatalkan dapat digunakan kembali oleh pasien lain."
+                                          data-confirm-button="Ya, Batalkan"
+                                          data-confirm-dokter="{{ $item->dokter?->user?->nama ?? '-' }}{{ $item->dokter?->spesialis ? ' (' . $item->dokter->spesialis . ')' : '' }}"
+                                          data-confirm-tanggal="{{ $item->tanggal?->format('d/m/Y') ?? '-' }}"
+                                          data-confirm-jam="{{ substr((string) $item->jam, 0, 5) }} WIB">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit"
-                                                class="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 text-xs font-medium text-rose-700 transition cursor-pointer">
+                                                class="confirm-trigger-btn rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 hover:-translate-y-0.5 hover:shadow-sm hover:shadow-rose-500/15 active:translate-y-0 active:scale-95 px-3 py-1.5 text-xs font-medium text-rose-700 transition-all duration-150 cursor-pointer">
                                             Batalkan
                                         </button>
                                     </form>
@@ -113,6 +115,4 @@
         @endif
     </div>
 </div>
-
-@include('partials.cancel-appointment-modal')
 @endsection

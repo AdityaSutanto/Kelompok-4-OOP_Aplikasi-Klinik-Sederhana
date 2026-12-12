@@ -84,12 +84,20 @@
                                        class="rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition">
                                         Edit
                                     </a>
-                                    <form method="POST" action="{{ route('admin.dokter.destroy', $item) }}"
-                                          onsubmit="return confirm('Hapus profil dokter {{ $item->user?->nama }} beserta seluruh jadwalnya?');">
+                                    <form method="POST"
+                                          action="{{ route('admin.dokter.destroy', $item) }}"
+                                          data-confirm-title="Apakah Anda yakin ingin menghapus dokter ini?"
+                                          data-confirm="Profil dokter {{ $item->user?->nama ?? '-' }} beserta seluruh jadwalnya akan dihapus. Tindakan ini tidak dapat dibatalkan."
+                                          data-confirm-button="Ya, Hapus"
+                                          data-confirm-details="{{ json_encode([
+                                              ['label' => 'Nama Dokter', 'value' => $item->user?->nama ?? '-'],
+                                              ['label' => 'Spesialis', 'value' => $item->spesialis],
+                                              ['label' => 'No. SIP', 'value' => $item->no_sip, 'mono' => true],
+                                          ]) }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
-                                                class="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 text-xs font-medium text-rose-700 transition cursor-pointer">
+                                                class="confirm-trigger-btn rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 hover:-translate-y-0.5 hover:shadow-sm hover:shadow-rose-500/15 active:translate-y-0 active:scale-95 px-3 py-1.5 text-xs font-medium text-rose-700 transition-all duration-150 cursor-pointer">
                                             Hapus
                                         </button>
                                     </form>
