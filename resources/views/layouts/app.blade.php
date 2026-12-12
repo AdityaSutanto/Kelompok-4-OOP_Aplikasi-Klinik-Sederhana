@@ -13,8 +13,8 @@
     @auth
         <div class="min-h-screen flex flex-col lg:flex-row">
             <!-- Sidebar -->
-            <aside class="w-full lg:w-72 bg-[#0B2B23] text-white flex flex-col shrink-0 border-r border-white/10">
-                <div class="px-6 py-6 border-b border-white/10 flex items-center gap-3.5">
+            <aside class="w-full lg:w-72 bg-[#0B2B23] text-white flex flex-col shrink-0 border-r border-white/10 lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:overflow-y-auto">
+                <div class="px-6 py-6 border-b border-white/10 flex items-center gap-3.5 shrink-0">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-950/40 shrink-0">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -28,7 +28,7 @@
                     </div>
                 </div>
 
-                <nav class="flex-1 px-4 py-6 space-y-1.5 text-sm overflow-y-auto">
+                <nav class="flex-1 min-h-0 px-4 py-6 space-y-1.5 text-sm overflow-y-auto">
                     <a href="{{ route('dashboard') }}"
                        class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('dashboard') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('dashboard') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -144,7 +144,7 @@
                     @endif
                 </nav>
 
-                <div class="p-4 border-t border-white/10 bg-[#071E18]/60">
+                <div class="mt-auto shrink-0 p-4 border-t border-white/10 bg-[#071E18]/60">
                     <div class="flex items-center gap-3 px-2 mb-3.5">
                         <div class="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-sm font-semibold text-emerald-200 shrink-0">
                             {{ strtoupper(substr(auth()->user()->nama, 0, 1)) }}
