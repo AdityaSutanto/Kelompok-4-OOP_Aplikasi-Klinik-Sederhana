@@ -7,6 +7,7 @@ use App\Models\Dokter;
 use App\Models\JadwalDokter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -182,9 +183,9 @@ class JadwalDokterController extends Controller
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, Dokter>
+     * @return Collection<int, Dokter>
      */
-    protected function sortedDokters(): \Illuminate\Support\Collection
+    protected function sortedDokters(): Collection
     {
         return Dokter::with('user')
             ->get()
