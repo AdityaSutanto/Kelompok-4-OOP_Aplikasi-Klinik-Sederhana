@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ObatController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Dokter\PemeriksaanController as DokterPemeriksaanController;
 use App\Http\Controllers\Pasien\JanjiTemuController as PasienJanjiTemuController;
 use App\Http\Controllers\Resepsionis\JanjiTemuController as ResepsionisJanjiTemuController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,17 @@ Route::middleware('auth')->group(function (): void {
             Route::get('/janji-temu/create', [PasienJanjiTemuController::class, 'create'])->name('janji-temu.create');
             Route::post('/janji-temu', [PasienJanjiTemuController::class, 'store'])->name('janji-temu.store');
             Route::patch('/janji-temu/{janjiTemu}/batal', [PasienJanjiTemuController::class, 'batal'])->name('janji-temu.batal');
+        });
+
+    Route::middleware('role:dokter')
+        ->prefix('dokter')
+        ->name('dokter.')
+        ->group(function (): void {
+            Route::get('/pemeriksaan', [DokterPemeriksaanController::class, 'index'])->name('pemeriksaan.index');
+            Route::get('/pemeriksaan/{janjiTemu}/periksa', [DokterPemeriksaanController::class, 'create'])->name('pemeriksaan.create');
+            Route::post('/pemeriksaan/{janjiTemu}', [DokterPemeriksaanController::class, 'store'])->name('pemeriksaan.store');
+            Route::get('/pemeriksaan/{janjiTemu}', [DokterPemeriksaanController::class, 'show'])->name('pemeriksaan.show');
+            Route::get('/pasien/{pasien}/riwayat', [DokterPemeriksaanController::class, 'riwayatPasien'])->name('pasien.riwayat');
         });
 
     Route::middleware('role:resepsionis')

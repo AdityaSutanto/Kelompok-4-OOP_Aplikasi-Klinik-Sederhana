@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Contracts\PemeriksaanServiceInterface;
+use App\Services\PemeriksaanService;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
@@ -12,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(PemeriksaanServiceInterface::class, PemeriksaanService::class);
     }
 
     /**
