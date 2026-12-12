@@ -115,7 +115,7 @@
                     <p class="text-xs text-slate-500 mt-0.5">Struktur modul berdasarkan Use Case Diagram untuk role Anda</p>
                 </div>
                 <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70">
-                    {{ $user->isDokter() ? 'Phase 1 Aktif' : 'Aktif' }}
+                    Aktif
                 </span>
             </div>
 
@@ -150,15 +150,19 @@
                     @endforeach
                 @elseif ($user->isDokter())
                     @foreach ([
-                        ['title' => 'Lihat Jadwal & Antrean Pasien', 'desc' => 'Daftar janji temu terkonfirmasi sesuai jadwal dokter', 'phase' => 'Phase 4'],
-                        ['title' => 'Input Rekam Medis & Buat Resep', 'desc' => 'Catat diagnosa, tindakan, dan resep obat otomatis potong stok', 'phase' => 'Phase 4'],
+                        ['title' => 'Lihat Jadwal & Antrean Pasien', 'desc' => 'Daftar janji temu terkonfirmasi sesuai jadwal praktik Anda', 'route' => route('dokter.pemeriksaan.index'), 'active' => true, 'badge' => 'Aktif'],
+                        ['title' => 'Input Rekam Medis & Buat Resep', 'desc' => 'Catat diagnosa, tindakan, dan resep obat otomatis potong stok', 'route' => route('dokter.pemeriksaan.index', ['status' => 'dikonfirmasi']), 'active' => true, 'badge' => 'Aktif'],
                     ] as $modul)
                         <div class="py-3.5 flex items-center justify-between gap-4">
                             <div>
-                                <p class="font-medium text-slate-900">{{ $modul['title'] }}</p>
+                                <a href="{{ $modul['route'] }}" class="font-medium text-slate-900 hover:text-emerald-800 transition">
+                                    {{ $modul['title'] }} &rarr;
+                                </a>
                                 <p class="text-xs text-slate-500 mt-0.5">{{ $modul['desc'] }}</p>
                             </div>
-                            <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">{{ $modul['phase'] }}</span>
+                            <a href="{{ $modul['route'] }}" class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100 transition">
+                                {{ $modul['badge'] }}
+                            </a>
                         </div>
                     @endforeach
                 @elseif ($user->isResepsionis())

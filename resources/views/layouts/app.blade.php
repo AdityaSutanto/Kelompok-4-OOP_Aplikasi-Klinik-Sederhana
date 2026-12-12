@@ -82,15 +82,14 @@
                         <div class="pt-5 pb-1.5 px-3.5">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/55">Layanan Medis</p>
                         </div>
-                        @foreach ([
-                            ['label' => 'Jadwal & Antrean', 'phase' => 'Phase 4'],
-                            ['label' => 'Rekam Medis & Resep', 'phase' => 'Phase 4'],
-                        ] as $item)
-                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-emerald-100/45 cursor-not-allowed">
-                                <span class="truncate">{{ $item['label'] }}</span>
-                                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/6 text-emerald-200/60 border border-white/8">{{ $item['phase'] }}</span>
-                            </div>
-                        @endforeach
+
+                        <a href="{{ route('dokter.pemeriksaan.index') }}"
+                           class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 {{ request()->routeIs('dokter.pemeriksaan.*', 'dokter.pasien.*') ? 'bg-white/12 text-white font-medium shadow-xs ring-1 ring-white/15' : 'text-emerald-100/75 hover:bg-white/8 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('dokter.pemeriksaan.*', 'dokter.pasien.*') ? 'text-emerald-300' : 'text-emerald-300/60 group-hover:text-emerald-300' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span class="truncate">Jadwal &amp; Pemeriksaan</span>
+                        </a>
                     @elseif (auth()->user()->isResepsionis())
                         <div class="pt-5 pb-1.5 px-3.5">
                             <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/55">Operasional Front Office</p>
