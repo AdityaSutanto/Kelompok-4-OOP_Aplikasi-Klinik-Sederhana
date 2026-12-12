@@ -93,12 +93,20 @@
                                        class="rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition">
                                         Edit
                                     </a>
-                                    <form method="POST" action="{{ route('admin.jadwal-dokter.destroy', $item) }}"
-                                          onsubmit="return confirm('Hapus jadwal praktik hari {{ $item->hari }} untuk {{ $item->dokter?->user?->nama }}?');">
+                                    <form method="POST"
+                                          action="{{ route('admin.jadwal-dokter.destroy', $item) }}"
+                                          data-confirm-title="Apakah Anda yakin ingin menghapus jadwal praktik ini?"
+                                          data-confirm="Jadwal praktik hari {{ $item->hari }} untuk {{ $item->dokter?->user?->nama ?? '-' }} akan dihapus. Tindakan ini tidak dapat dibatalkan."
+                                          data-confirm-button="Ya, Hapus"
+                                          data-confirm-details="{{ json_encode([
+                                              ['label' => 'Dokter', 'value' => $item->dokter?->user?->nama ?? '-'],
+                                              ['label' => 'Hari', 'value' => $item->hari],
+                                              ['label' => 'Jam Praktik', 'value' => substr($item->jam_mulai, 0, 5) . ' - ' . substr($item->jam_selesai, 0, 5) . ' WIB', 'mono' => true],
+                                          ]) }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
-                                                class="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 text-xs font-medium text-rose-700 transition cursor-pointer">
+                                                class="confirm-trigger-btn rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 hover:-translate-y-0.5 hover:shadow-sm hover:shadow-rose-500/15 active:translate-y-0 active:scale-95 px-3 py-1.5 text-xs font-medium text-rose-700 transition-all duration-150 cursor-pointer">
                                             Hapus
                                         </button>
                                     </form>

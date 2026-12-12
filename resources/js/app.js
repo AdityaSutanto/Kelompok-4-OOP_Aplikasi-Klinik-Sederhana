@@ -1,97 +1,197 @@
-import { animate } from 'motion';
-
-function initCancelAppointmentModal() {
-    const modal = document.getElementById('cancel-modal');
+function initConfirmModal() {
+    const modal = document.getElementById('confirm-modal');
 
     if (!modal) {
         return;
     }
 
-    const backdrop = modal.querySelector('[data-cancel-backdrop]');
-    const card = modal.querySelector('[data-cancel-card]');
-    const pasienRow = modal.querySelector('[data-cancel-pasien-row]');
-    const pasienText = modal.querySelector('[data-cancel-pasien]');
-    const dokterText = modal.querySelector('[data-cancel-dokter]');
-    const tanggalText = modal.querySelector('[data-cancel-tanggal]');
-    const jamText = modal.querySelector('[data-cancel-jam]');
-    const closeButtons = modal.querySelectorAll('[data-cancel-close]');
-    const confirmButton = modal.querySelector('[data-cancel-confirm]');
+    const backdrop = modal.querySelector('[data-confirm-backdrop]');
+    const card = modal.querySelector('[data-confirm-card]');
+    const titleText = modal.querySelector('[data-confirm-title-text]');
+    const messageText = modal.querySelector('[data-confirm-message-text]');
+    const summaryBox = modal.querySelector('[data-confirm-summary]');
+    const closeButtons = modal.querySelectorAll('[data-confirm-close]');
+    const confirmButton = modal.querySelector('[data-confirm-submit]');
 
     if (!backdrop || !card || !confirmButton) {
         return;
     }
 
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let activeForm = null;
+    let lastTriggerElement = null;
     let isClosing = false;
+    let closeTimeoutId = null;
 
-    const openModal = (form) => {
-        if (isClosing) {
-            return;
-        }
+    const getSummaryItems = (form) => {
+        const rawDetails = (form.dataset.confirmDetails || '').trim();
 
-        activeForm = form;
-
-        const pasienNama = (form.dataset.pasien || '').trim();
-        if (pasienRow && pasienText) {
-            if (pasienNama !== '') {
-                pasienText.textContent = pasienNama;
-                pasienRow.classList.remove('hidden');
-                pasienRow.classList.add('flex');
-            } else {
-                pasienText.textContent = '';
-                pasienRow.classList.add('hidden');
-                pasienRow.classList.remove('flex');
+        if (rawDetails !== '') {
+            try {
+                const parsed = JSON.parse(rawDetails);
+                if (Array.isArray(parsed)) {
+                    return parsed.filter(
+                        (item) =>
+                            item &&
+                            typeof item.label === 'string' &&
+                            item.value !== undefined &&
+                            item.value !== null &&
+                            String(item.value).trim() !== '',
+                    );
+                }
+            } catch {
+                // Abaikan JSON tidak valid dan lanjutkan fallback atribut data standar.
             }
         }
 
-        if (dokterText) {
-            dokterText.textContent = form.dataset.dokter || '-';
-        }
-        if (tanggalText) {
-            tanggalText.textContent = form.dataset.tanggal || '-';
-        }
-        if (jamText) {
-            jamText.textContent = form.dataset.jam || '-';
+        const legacyFields = [
+            { label: 'Pasien', value: (form.dataset.confirmPasien || '').trim(), mono: false },
+            { label: 'Dokter', value: (form.dataset.confirmDokter || '').trim(), mono: false },
+            { label: 'Tanggal', value: (form.dataset.confirmTanggal || '').trim(), mono: false },
+            { label: 'Jam', value: (form.dataset.confirmJam || '').trim(), mono: true },
+        ];
+
+        return legacyFields.filter((item) => item.value !== '');
+    };
+
+    const populateSummaryRows = (form) => {
+        if (!summaryBox) {
+            return;
         }
 
+        summaryBox.innerHTML = '';
+        const items = getSummaryItems(form);
+
+        if (items.length === 0) {
+            summaryBox.classList.add('hidden');
+            return;
+        }
+
+        items.forEach((item, index) => {
+            const row = document.createElement('div');
+            row.setAttribute('data-confirm-row', '');
+            row.className = 'flex justify-between gap-3';
+            row.style.transitionDelay = reducedMotionQuery.matches ? '0ms' : `${80 + index * 55}ms`;
+
+            const dt = document.createElement('dt');
+            dt.className = 'text-slate-500 shrink-0';
+            dt.textContent = item.label;
+
+            const dd = document.createElement('dd');
+            dd.className = item.mono
+                ? 'font-mono text-xs font-medium text-slate-900 text-right break-words'
+                : 'font-medium text-slate-900 text-right break-words';
+            dd.textContent = String(item.value).trim();
+
+            row.appendChild(dt);
+            row.appendChild(dd);
+            summaryBox.appendChild(row);
+        });
+
+        summaryBox.classList.remove('hidden');
+    };
+
+    const finishClose = (restoreFocus = true) => {
+        if (closeTimeoutId !== null) {
+            window.clearTimeout(closeTimeoutId);
+            closeTimeoutId = null;
+        }
+
+        modal.classList.add('hidden');
+        modal.classList.remove('flex', 'is-open', 'is-closing');
+        document.body.classList.remove('overflow-hidden');
+
+        modal.querySelectorAll('[data-confirm-row]').forEach((row) => {
+            row.style.transitionDelay = '0ms';
+        });
+
+        if (restoreFocus && lastTriggerElement instanceof HTMLElement) {
+            lastTriggerElement.focus();
+        }
+
+        activeForm = null;
+        lastTriggerElement = null;
+        isClosing = false;
+    };
+
+    const openModal = (form) => {
+        if (isClosing) {
+            finishClose(false);
+        }
+
+        activeForm = form;
+        lastTriggerElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+        if (titleText) {
+            titleText.textContent = form.dataset.confirmTitle || 'Konfirmasi Tindakan';
+        }
+        if (messageText) {
+            messageText.textContent =
+                form.dataset.confirm || 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+        }
+
+        confirmButton.textContent = form.dataset.confirmButton || 'Ya, Lanjutkan';
         confirmButton.disabled = false;
-        modal.classList.remove('hidden');
+
+        populateSummaryRows(form);
+
+        modal.classList.remove('hidden', 'is-open', 'is-closing');
         modal.classList.add('flex');
         document.body.classList.add('overflow-hidden');
 
-        animate(backdrop, { opacity: [0, 1] }, { duration: 0.2, ease: 'easeOut' });
-        animate(
-            card,
-            { opacity: [0, 1], scale: [0.92, 1], y: [8, 0] },
-            { type: 'spring', stiffness: 420, damping: 28 },
-        );
+        if (reducedMotionQuery.matches) {
+            modal.classList.add('is-open');
+            confirmButton.focus();
+            return;
+        }
 
-        closeButtons[0]?.focus();
+        // Tambahkan is-open dua frame setelah modal tampil agar transisi masuk CSS selalu berjalan.
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+                if (modal.classList.contains('hidden')) {
+                    return;
+                }
+
+                modal.classList.add('is-open');
+                confirmButton.focus();
+            });
+        });
     };
 
-    const closeModal = async () => {
+    const closeModal = () => {
         if (modal.classList.contains('hidden') || isClosing) {
             return;
         }
 
+        if (reducedMotionQuery.matches) {
+            finishClose(true);
+            return;
+        }
+
         isClosing = true;
+        modal.classList.remove('is-open');
+        modal.classList.add('is-closing');
 
-        await Promise.all([
-            animate(backdrop, { opacity: [1, 0] }, { duration: 0.16, ease: 'easeIn' }),
-            animate(card, { opacity: [1, 0], scale: [1, 0.94], y: [0, 6] }, { duration: 0.16, ease: 'easeIn' }),
-        ]);
+        const onTransitionEnd = (event) => {
+            if (event.target !== card || event.propertyName !== 'opacity') {
+                return;
+            }
 
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.classList.remove('overflow-hidden');
-        activeForm = null;
-        isClosing = false;
+            card.removeEventListener('transitionend', onTransitionEnd);
+            finishClose(true);
+        };
+
+        card.addEventListener('transitionend', onTransitionEnd);
+        closeTimeoutId = window.setTimeout(() => {
+            card.removeEventListener('transitionend', onTransitionEnd);
+            finishClose(true);
+        }, 220);
     };
 
     document.addEventListener('submit', (event) => {
         const target = event.target;
 
-        if (!(target instanceof HTMLFormElement) || !target.matches('form[data-cancel-appointment]')) {
+        if (!(target instanceof HTMLFormElement) || !target.hasAttribute('data-confirm')) {
             return;
         }
 
@@ -99,14 +199,10 @@ function initCancelAppointmentModal() {
         openModal(target);
     });
 
-    backdrop.addEventListener('click', () => {
-        void closeModal();
-    });
+    backdrop.addEventListener('click', closeModal);
 
     closeButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-            void closeModal();
-        });
+        button.addEventListener('click', closeModal);
     });
 
     confirmButton.addEventListener('click', () => {
@@ -120,13 +216,13 @@ function initCancelAppointmentModal() {
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
-            void closeModal();
+            closeModal();
         }
     });
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCancelAppointmentModal);
+    document.addEventListener('DOMContentLoaded', initConfirmModal);
 } else {
-    initCancelAppointmentModal();
+    initConfirmModal();
 }

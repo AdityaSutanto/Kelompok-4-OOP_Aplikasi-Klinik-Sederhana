@@ -205,6 +205,8 @@
                 </main>
             </div>
         </div>
+
+        <x-confirm-modal />
     @else
         <main class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#F4F7F5] relative overflow-hidden">
             <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.09),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(13,148,136,0.07),transparent_45%)]"></div>
