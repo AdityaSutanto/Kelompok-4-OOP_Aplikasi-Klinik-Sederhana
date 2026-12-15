@@ -78,7 +78,7 @@ class DatabaseSchemaAndOopTest extends TestCase
         $this->assertTrue($jadwal->cekKetersediaan('09:30:00'));
         $this->assertFalse($jadwal->cekKetersediaan('14:00:00'));
 
-        $janji = $pasien->daftarJanji($dokter->id, now()->addDays(2)->toDateString(), '09:30:00', 'Demam dan batuk');
+        $janji = $pasien->daftarJanji($dokter->id,now()->next(\Carbon\CarbonInterface::MONDAY)->toDateString(), '09:30:00', 'Demam dan batuk');
         $this->assertSame(JanjiTemu::STATUS_MENUNGGU, $janji->status);
 
         $janji->konfirmasi();
